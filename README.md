@@ -1,5 +1,16 @@
 # PermitIntel - US Building Permits, Contractor Licenses, Code Violations & Commercial CofO GTM Templates
 
+<p align="center">
+  <a href="https://apify.com/permit_intel/us-building-permit-contractor-leads"><img src="assets/icons/us-building-permit-contractor-leads.png" width="88" alt="us-building-permit-contractor-leads" /></a>
+  <a href="https://apify.com/permit_intel/us-contractor-license-contact-enricher"><img src="assets/icons/us-contractor-license-contact-enricher.png" width="88" alt="us-contractor-license-contact-enricher" /></a>
+  <a href="https://apify.com/permit_intel/us-code-violation-distressed-property-leads"><img src="assets/icons/us-code-violation-distressed-property-leads.png" width="88" alt="us-code-violation-distressed-property-leads" /></a>
+  <a href="https://apify.com/permit_intel/us-commercial-certificate-of-occupancy-business-leads"><img src="assets/icons/us-commercial-certificate-of-occupancy-business-leads.png" width="88" alt="us-commercial-certificate-of-occupancy-business-leads" /></a>
+  <a href="https://apify.com/permit_intel/us-construction-gtm-intelligence-pipeline"><img src="assets/icons/us-construction-gtm-intelligence-pipeline.png" width="88" alt="us-construction-gtm-intelligence-pipeline" /></a>
+  <a href="https://apify.com/permit_intel/us-solar-ev-battery-permit-contractor-leads"><img src="assets/icons/us-solar-ev-battery-permit-contractor-leads.png" width="88" alt="us-solar-ev-battery-permit-contractor-leads" /></a>
+  <a href="https://apify.com/permit_intel/us-roofing-storm-restoration-contractor-leads"><img src="assets/icons/us-roofing-storm-restoration-contractor-leads.png" width="88" alt="us-roofing-storm-restoration-contractor-leads" /></a>
+</p>
+
+
 [![moncy-eng/permit-intel-gtm-templates MCP server](https://glama.ai/mcp/servers/moncy-eng/permit-intel-gtm-templates/badges/score.svg)](https://glama.ai/mcp/servers/moncy-eng/permit-intel-gtm-templates)
 
 
