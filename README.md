@@ -60,3 +60,24 @@ https://mcp.apify.com?tools=permit_intel/us-construction-gtm-intelligence-pipeli
   }
 }
 ```
+
+
+## Zero-Clone Local Install via PyPI (`uvx` / `pipx`)
+Run locally in Claude Desktop, Cursor, or Windsurf without cloning the repo:
+```json
+{
+  "mcpServers": {
+    "permit-intel": {
+      "command": "uvx",
+      "args": [
+        "permit-intel-mcp"
+      ],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
+```
+
+<!-- mcp-name: io.github.moncy-eng/permit-intel-mcp -->
