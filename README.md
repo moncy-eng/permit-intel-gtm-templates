@@ -1,0 +1,17 @@
+# PermitIntel - US Building Permits, Contractor Licenses, Code Violations & Commercial CofO GTM Templates
+
+Turnkey **Claude/Cursor MCP**, **Clay.com**, **n8n**, and **Python** B2B outbound automation templates powered by the 7 official [`@permit_intel`](https://apify.com/permit_intel) Apify Store Actors:
+
+- **[`permit_intel/us-building-permit-contractor-leads`](https://apify.com/permit_intel/us-building-permit-contractor-leads)** - 30-Metro US Building Permit & Contractor Lead Feed
+- **[`permit_intel/us-contractor-license-contact-enricher`](https://apify.com/permit_intel/us-contractor-license-contact-enricher)** - 12-State Contractor License, Website, Email & Bonding Enricher
+- **[`permit_intel/us-code-violation-distressed-property-leads`](https://apify.com/permit_intel/us-code-violation-distressed-property-leads)** - 18-Feed Municipal Code Violations, Liens & Distressed Property Leads
+- **[`permit_intel/us-commercial-certificate-of-occupancy-business-leads`](https://apify.com/permit_intel/us-commercial-certificate-of-occupancy-business-leads)** - 12-Metro Commercial Certificates of Occupancy (CofO) & New Business Leads
+- **[`permit_intel/us-construction-gtm-intelligence-pipeline`](https://apify.com/permit_intel/us-construction-gtm-intelligence-pipeline)** - Flagship 360 Construction GTM Dossier Pipeline (Permits + Licenses + Emails + Violations)
+- **[`permit_intel/us-solar-ev-battery-permit-contractor-leads`](https://apify.com/permit_intel/us-solar-ev-battery-permit-contractor-leads)** - 30-Metro Solar PV, EV Charger, Battery Storage & Panel Upgrade Leads
+- **[`permit_intel/us-roofing-storm-restoration-contractor-leads`](https://apify.com/permit_intel/us-roofing-storm-restoration-contractor-leads)** - Roofing Permits, Storm Restoration & Open Exterior Code Violation Leads
+
+## Included Templates
+- `mcp/claude_desktop_config.json` - Connect Claude Desktop, Cursor, or Windsurf directly to all 7 live US construction & property intelligence feeds.
+- `n8n/daily_360_construction_gtm_workflow.json` - Importable n8n daily cron workflow running the 360 GTM Pipeline in `monitorMode`.
+- `clay/clay_http_api_setup.md` - Copy-paste Clay Webhook & HTTP API enrichment recipe.
+- `python/quickstart_360_pipeline.py` - 15-line Python SDK script.
