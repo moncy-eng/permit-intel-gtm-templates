@@ -15,3 +15,12 @@ Turnkey **Claude/Cursor MCP**, **Clay.com**, **n8n**, and **Python** B2B outboun
 - `n8n/daily_360_construction_gtm_workflow.json` - Importable n8n daily cron workflow running the 360 GTM Pipeline in `monitorMode`.
 - `clay/clay_http_api_setup.md` - Copy-paste Clay Webhook & HTTP API enrichment recipe.
 - `python/quickstart_360_pipeline.py` - 15-line Python SDK script.
+
+## Try Online & Inspect Tools on Glama MCP Directory
+You can browse `permit-intel-mcp`'s 7 tools, inspect its quality score, and test live queries in the browser using MCP Inspector on **[Glama MCP Servers](https://glama.ai/mcp/servers)** (`https://glama.ai/mcp/servers/@moncy-eng/permit-intel-gtm-templates`).
+
+## Run Locally as a Python MCP Server (`uv` / `pip`)
+```bash
+pip install mcp requests
+APIFY_TOKEN=your_token python permit_intel_mcp.py
+```
