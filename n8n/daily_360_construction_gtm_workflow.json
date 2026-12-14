@@ -1,0 +1,60 @@
+{
+  "name": "PermitIntel Daily 360 Construction & Solar GTM Outbound",
+  "nodes": [
+    {
+      "name": "Daily 7AM Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "position": [
+        200,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 24
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Run PermitIntel 360 Pipeline",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        460,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/permit_intel~us-construction-gtm-intelligence-pipeline/run-sync-get-dataset-items",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_APIFY_API_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\"metros\":[\"miami_dade\",\"philadelphia\",\"austin\",\"san_francisco\",\"chicago\"],\"requireContractor\":true,\"verifyStateLicenses\":true,\"discoverWebsitesAndEmails\":true,\"monitorMode\":true,\"limitPerMetro\":15}"
+      }
+    }
+  ],
+  "connections": {
+    "Daily 7AM Trigger": {
+      "main": [
+        [
+          {
+            "node": "Run PermitIntel 360 Pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
