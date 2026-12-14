@@ -1,5 +1,8 @@
 # PermitIntel - US Building Permits, Contractor Licenses, Code Violations & Commercial CofO GTM Templates
 
+[![moncy-eng/permit-intel-gtm-templates MCP server](https://glama.ai/mcp/servers/moncy-eng/permit-intel-gtm-templates/badges/score.svg)](https://glama.ai/mcp/servers/moncy-eng/permit-intel-gtm-templates)
+
+
 Turnkey **Claude/Cursor MCP**, **Clay.com**, **n8n**, and **Python** B2B outbound automation templates powered by the 7 official [`@permit_intel`](https://apify.com/permit_intel) Apify Store Actors:
 
 - **[`permit_intel/us-building-permit-contractor-leads`](https://apify.com/permit_intel/us-building-permit-contractor-leads)** - 30-Metro US Building Permit & Contractor Lead Feed
