@@ -38,3 +38,25 @@ You can browse `permit-intel-mcp`'s 7 tools, inspect its quality score, and test
 pip install mcp requests
 APIFY_TOKEN=your_token python permit_intel_mcp.py
 ```
+
+## Zero-Install Hosted Remote MCP (Claude.ai, ChatGPT, Cursor & VS Code — OAuth / Streamable HTTP)
+Connect directly in the cloud with **zero local Python or Docker install** via Apify's Streamable-HTTP MCP endpoint (supports 1-click browser OAuth or Bearer token):
+
+**Hosted Remote MCP URL (All 7 `@permit_intel` Tools Pre-Loaded):**
+```text
+https://mcp.apify.com?tools=permit_intel/us-construction-gtm-intelligence-pipeline,permit_intel/us-building-permit-contractor-leads,permit_intel/us-contractor-license-contact-enricher,permit_intel/us-code-violation-distressed-property-leads,permit_intel/us-commercial-certificate-of-occupancy-business-leads,permit_intel/us-solar-ev-battery-permit-contractor-leads,permit_intel/us-roofing-storm-restoration-contractor-leads
+```
+
+**Cursor / VS Code / Claude Remote JSON Config (Bearer Token Option):**
+```json
+{
+  "mcpServers": {
+    "permit-intel-cloud": {
+      "url": "https://mcp.apify.com?tools=permit_intel/us-construction-gtm-intelligence-pipeline,permit_intel/us-building-permit-contractor-leads,permit_intel/us-contractor-license-contact-enricher,permit_intel/us-code-violation-distressed-property-leads,permit_intel/us-commercial-certificate-of-occupancy-business-leads,permit_intel/us-solar-ev-battery-permit-contractor-leads,permit_intel/us-roofing-storm-restoration-contractor-leads",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_TOKEN"
+      }
+    }
+  }
+}
+```
