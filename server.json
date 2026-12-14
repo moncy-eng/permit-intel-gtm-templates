@@ -3,7 +3,7 @@
   "name": "io.github.moncy-eng/permit-intel-mcp",
   "title": "PermitIntel US Construction & Property B2B Data",
   "description": "Live US building permits (30 metros), 12-state contractor licenses, violations & commercial CofOs.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "repository": {
     "url": "https://github.com/moncy-eng/permit-intel-gtm-templates",
     "source": "github"
@@ -25,6 +25,13 @@
           "isSecret": true
         }
       ]
+    }
+  ],
+  "websiteUrl": "https://apify.com/permit_intel",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.apify.com?tools=permit_intel/us-construction-gtm-intelligence-pipeline,permit_intel/us-building-permit-contractor-leads,permit_intel/us-contractor-license-contact-enricher,permit_intel/us-code-violation-distressed-property-leads,permit_intel/us-commercial-certificate-of-occupancy-business-leads,permit_intel/us-solar-ev-battery-permit-contractor-leads,permit_intel/us-roofing-storm-restoration-contractor-leads"
     }
   ]
 }
