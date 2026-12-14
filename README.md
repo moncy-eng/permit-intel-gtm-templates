@@ -25,7 +25,7 @@ Turnkey **Claude/Cursor MCP**, **Clay.com**, **n8n**, and **Python** B2B outboun
 - **[`permit_intel/us-roofing-storm-restoration-contractor-leads`](https://apify.com/permit_intel/us-roofing-storm-restoration-contractor-leads)** - Roofing Permits, Storm Restoration & Open Exterior Code Violation Leads
 
 ## Included Templates
-- `mcp/claude_desktop_config.json` - Connect Claude Desktop, Cursor, or Windsurf directly to all 7 live US construction & property intelligence feeds.
+- `configs/claude_desktop_config.json` - Connect Claude Desktop, Cursor, or Windsurf directly to all 7 live US construction & property intelligence feeds.
 - `n8n/daily_360_construction_gtm_workflow.json` - Importable n8n daily cron workflow running the 360 GTM Pipeline in `monitorMode`.
 - `clay/clay_http_api_setup.md` - Copy-paste Clay Webhook & HTTP API enrichment recipe.
 - `python/quickstart_360_pipeline.py` - 15-line Python SDK script.
