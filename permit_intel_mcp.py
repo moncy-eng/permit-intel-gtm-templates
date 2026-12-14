@@ -60,5 +60,8 @@ def search_roofing_and_storm_restoration_leads(permit_metros: list[str] = ["miam
     return _run_actor("us-roofing-storm-restoration-contractor-leads", {"permitMetros": permit_metros, "limitPerFeed": limit_per_feed})
 
 
-if __name__ == "__main__":
+def main():
     mcp.run()
+
+if __name__ == "__main__":
+    main()
