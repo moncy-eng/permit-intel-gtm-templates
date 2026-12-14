@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.moncy-eng/permit-intel-mcp",
+  "title": "PermitIntel US Construction & Property B2B Data",
+  "description": "Live US building permits (30 metros), 12-state contractor licenses, violations & commercial CofOs.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/moncy-eng/permit-intel-gtm-templates",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/moncy-eng/permit-intel-gtm-templates/releases/download/v1.0.0/permit-intel-mcp.mcpb",
+      "fileSha256": "3733b6ac2891a02fcdd73884abc8d96d51ae07a9d4eec17124a66b68b8f54951",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Apify API token used to query PermitIntel municipal endpoints.",
+          "format": "string",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
