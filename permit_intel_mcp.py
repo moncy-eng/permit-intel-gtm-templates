@@ -1,7 +1,16 @@
 """PermitIntel MCP Server — Live US Building Permits, Contractor Licenses, Code Violations & Commercial CofOs."""
 import os
 import requests
-from mcp.server.fastmcp import FastMCP
+try:
+    from mcp.server.mcpserver import MCPServer as FastMCP
+except ImportError:
+    try:
+        from mcp.server import MCPServer as FastMCP
+    except ImportError:
+        try:
+            from mcp.server.fastmcp import FastMCP
+        except ImportError:
+            from fastmcp import FastMCP
 
 mcp = FastMCP("PermitIntel-US-Construction-B2B")
 APIFY_API = "https://api.apify.com/v2/acts"
