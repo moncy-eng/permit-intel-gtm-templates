@@ -1,15 +1,40 @@
 [build-system]
-requires = ["setuptools>=68.0"]
-build-backend = "setuptools.build_meta"
+requires = ["hatchling"]
+build-backend = "hatchling.build"
 
 [project]
 name = "permit-intel-mcp"
-version = "1.0.0"
-description = "MCP server & GTM templates for live US building permits (30 metros), 12-state contractor licenses, code violations & commercial CofOs."
+version = "1.0.2"
+description = "7-tool MCP server for live US municipal building permits (30 metros), 12-state contractor licenses/emails, code violations & commercial CofO leads."
 readme = "README.md"
-license = {text = "MIT"}
 requires-python = ">=3.10"
-dependencies = ["mcp>=1.2.0", "requests>=2.31.0"]
+license = { text = "MIT" }
+authors = [
+  { name = "Permit Intel", email = "permitintel.data@gmail.com" }
+]
+keywords = ["mcp", "mcp-server", "apify", "building-permits", "contractors", "lead-generation", "clay", "n8n", "real-estate"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "mcp>=1.2.0",
+  "requests>=2.31.0",
+]
+
+[project.urls]
+Homepage = "https://apify.com/permit_intel"
+Repository = "https://github.com/moncy-eng/permit-intel-gtm-templates"
+Issues = "https://github.com/moncy-eng/permit-intel-gtm-templates/issues"
 
 [project.scripts]
-permit-intel-mcp = "permit_intel_mcp:mcp.run"
+permit-intel-mcp = "permit_intel_mcp:main"
+
+[tool.hatch.build.targets.wheel]
+include = ["permit_intel_mcp.py"]
