@@ -3,7 +3,7 @@
   "name": "io.github.moncy-eng/permit-intel-mcp",
   "title": "PermitIntel US Construction & Property B2B Data",
   "description": "Live US building permits (30 metros), 12-state contractor licenses, violations & commercial CofOs.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "repository": {
     "url": "https://github.com/moncy-eng/permit-intel-gtm-templates",
     "source": "github"
@@ -12,7 +12,7 @@
     {
       "registryType": "pypi",
       "identifier": "permit-intel-mcp",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "transport": {
         "type": "stdio"
       },
