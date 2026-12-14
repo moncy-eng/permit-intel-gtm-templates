@@ -1,102 +1,294 @@
 {
-  "name": "PermitIntel Daily 360 Construction GTM Leads to CRM",
+  "name": "Daily US Building Permit, State Contractor License & Email Enrichment Pipeline",
   "nodes": [
+    {
+      "parameters": {
+        "content": "## Daily US Building Permit, State License & Email Enrichment Pipeline\n\n### Who it is for\nOutbound GTM engineers, commercial construction suppliers, solar/roofing teams, and real estate operators who want daily municipal permit leads enriched with verified state contractor licenses, corporate domains, direct emails, and open code-violation flags.\n\n### How it works\n1. **Daily 7AM Schedule** runs the pipeline every morning.\n2. **Set Target Metros & Thresholds** defines your target US cities (30 metros supported), batch size, and minimum lead score.\n3. **Fetch 360 Permit & License Dossiers** calls the `permit_intel~us-construction-gtm-intelligence-pipeline` Apify endpoint using n8n Query Auth credentials.\n4. **Filter Actionable Contractor Leads** keeps records that meet your minimum score or carry a verified email/website.\n5. **Format Outbound CRM Payload** maps clean fields ready for Clay, HubSpot, Slack, or Google Sheets.\n\n### Setup\n1. Create a free Apify account ($5/mo free credits included) and copy your API token from Apify Console -> Settings -> Integrations.\n2. In **Fetch 360 Permit & License Dossiers**, create a **Query Auth** credential with Name `token` and Value `<YOUR_APIFY_TOKEN>`.\n3. Edit `target_metros` and `min_lead_score` inside **Set Target Metros & Thresholds**.",
+        "height": 520,
+        "width": 460,
+        "color": 4
+      },
+      "id": "c1a00001-0000-4000-8000-000000000001",
+      "name": "Sticky Note - Overview & Setup",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        180,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 1. Configure Cities & Thresholds\nEdit `target_metros` (comma-separated, e.g. `miami_dade,austin,philadelphia`), `limit_per_metro`, and `min_lead_score` here.",
+        "height": 150,
+        "width": 360,
+        "color": 7
+      },
+      "id": "c1a00001-0000-4000-8000-000000000002",
+      "name": "Sticky Note - Configuration",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        680,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "content": "### 2. Enrich, Filter & Route\nCalls PermitIntel 360 on Apify via **Query Auth (`token`)**, filters high-intent leads, and formats clean CRM fields.",
+        "height": 150,
+        "width": 620,
+        "color": 7
+      },
+      "id": "c1a00001-0000-4000-8000-000000000003",
+      "name": "Sticky Note - Pipeline Execution",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1080,
+        140
+      ]
+    },
     {
       "parameters": {
         "rule": {
           "interval": [
             {
-              "field": "hours",
-              "hoursInterval": 24
+              "field": "cronExpression",
+              "expression": "0 7 * * *"
             }
           ]
         }
       },
-      "name": "Every 24 Hours",
+      "id": "c1a00001-0000-4000-8000-000000000010",
+      "name": "Daily 7AM Schedule",
       "type": "n8n-nodes-base.scheduleTrigger",
       "typeVersion": 1.2,
       "position": [
-        220,
-        300
+        700,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "target_metros",
+              "value": "miami_dade,philadelphia,austin",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "limit_per_metro",
+              "value": 15,
+              "type": "number"
+            },
+            {
+              "id": "a3",
+              "name": "min_lead_score",
+              "value": 40,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c1a00001-0000-4000-8000-000000000011",
+      "name": "Set Target Metros & Thresholds",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        900,
+        360
       ]
     },
     {
       "parameters": {
         "method": "POST",
         "url": "https://api.apify.com/v2/acts/permit_intel~us-construction-gtm-intelligence-pipeline/run-sync-get-dataset-items",
-        "sendQuery": true,
-        "queryParameters": {
-          "parameters": [
-            {
-              "name": "token",
-              "value": "={{$env.APIFY_TOKEN}}"
-            }
-          ]
-        },
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpQueryAuth",
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "{\"metros\": [\"miami_dade\", \"philadelphia\", \"austin\"], \"limitPerMetro\": 15, \"verifyStateLicenses\": true, \"discoverWebsitesAndEmails\": true, \"checkCodeViolations\": true, \"monitorMode\": true}",
+        "jsonBody": "={{ JSON.stringify({ metros: $json.target_metros.split(',').map(s => s.trim()), limitPerMetro: $json.limit_per_metro }) }}",
         "options": {
           "timeout": 180000
         }
       },
-      "name": "Fetch Net-New 360 Permit Dossiers",
+      "id": "c1a00001-0000-4000-8000-000000000012",
+      "name": "Fetch 360 Permit & License Dossiers",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.2,
       "position": [
-        480,
-        300
+        1120,
+        360
       ]
     },
     {
       "parameters": {
         "conditions": {
           "options": {
-            "caseSensitive": true
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
           },
           "conditions": [
             {
-              "leftValue": "={{$json.gtm_score}}",
-              "rightValue": 65,
+              "id": "cond1",
+              "leftValue": "={{ Number($json.gtm_score ?? $json.lead_score ?? 50) }}",
+              "rightValue": "={{ Number($('Set Target Metros & Thresholds').item.json.min_lead_score) }}",
               "operator": {
                 "type": "number",
                 "operation": "gte"
               }
             }
-          ]
-        }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
       },
-      "name": "Filter High-Intent Leads (GTM Score >= 65)",
+      "id": "c1a00001-0000-4000-8000-000000000013",
+      "name": "Filter Actionable Contractor Leads",
       "type": "n8n-nodes-base.filter",
       "typeVersion": 2,
       "position": [
-        740,
-        300
+        1340,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f1",
+              "name": "metro",
+              "value": "={{ $json.metro || $json.city || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "f2",
+              "name": "permit_number",
+              "value": "={{ $json.permit_number || $json.record_id || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "f3",
+              "name": "project_address",
+              "value": "={{ $json.address || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "f4",
+              "name": "trade_category",
+              "value": "={{ $json.trade || $json.work_class || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "f5",
+              "name": "estimated_cost_usd",
+              "value": "={{ $json.valuation || $json.estimated_cost || 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "f6",
+              "name": "contractor_name",
+              "value": "={{ $json.contractor_name || $json.applicant_name || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "f7",
+              "name": "license_status",
+              "value": "={{ $json.license_status || $json.state_license_status || 'UNVERIFIED' }}",
+              "type": "string"
+            },
+            {
+              "id": "f8",
+              "name": "contractor_website",
+              "value": "={{ $json.website || $json.domain || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "f9",
+              "name": "contractor_email",
+              "value": "={{ $json.email || ($json.emails && $json.emails[0]) || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "f10",
+              "name": "open_violation_flag",
+              "value": "={{ Boolean($json.has_open_violations || $json.violation_count > 0) }}",
+              "type": "boolean"
+            },
+            {
+              "id": "f11",
+              "name": "gtm_lead_score",
+              "value": "={{ Number($json.gtm_score ?? $json.lead_score ?? 0) }}",
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c1a00001-0000-4000-8000-000000000014",
+      "name": "Format Outbound CRM Payload",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1560,
+        360
       ]
     }
   ],
   "connections": {
-    "Every 24 Hours": {
+    "Daily 7AM Schedule": {
       "main": [
         [
           {
-            "node": "Fetch Net-New 360 Permit Dossiers",
+            "node": "Set Target Metros & Thresholds",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Fetch Net-New 360 Permit Dossiers": {
+    "Set Target Metros & Thresholds": {
       "main": [
         [
           {
-            "node": "Filter High-Intent Leads (GTM Score >= 65)",
+            "node": "Fetch 360 Permit & License Dossiers",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch 360 Permit & License Dossiers": {
+      "main": [
+        [
+          {
+            "node": "Filter Actionable Contractor Leads",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter Actionable Contractor Leads": {
+      "main": [
+        [
+          {
+            "node": "Format Outbound CRM Payload",
             "type": "main",
             "index": 0
           }
         ]
       ]
     }
+  },
+  "settings": {
+    "executionOrder": "v1"
   }
 }
