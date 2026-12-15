@@ -11,7 +11,7 @@
 </p>
 
 
-[![moncy-eng/permit-intel-gtm-templates MCP server](https://glama.ai/mcp/servers/moncy-eng/permit-intel-gtm-templates/badges/score.svg)](https://glama.ai/mcp/servers/moncy-eng/permit-intel-gtm-templates)
+[![moncy-eng/permit-intel-gtm-templates MCP server](https://glama.ai/mcp/servers/moncy-eng/permit-intel-gtm-templates/badges/score.svg)](https://glama.ai/mcp/servers/moncy-eng/permit-intel-gtm-templates) [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/moncy-eng/permit-intel-gtm-templates) [![PyPI version](https://img.shields.io/pypi/v/permit-intel-mcp.svg)](https://pypi.org/project/permit-intel-mcp/)
 
 
 Turnkey **Claude/Cursor MCP**, **Clay.com**, **n8n**, and **Python** B2B outbound automation templates powered by the 7 official [`@permit_intel`](https://apify.com/permit_intel) Apify Store Actors:
